@@ -1,0 +1,33 @@
+# 假数据生成工具配置文件示例
+# 复制此文件为 config.yaml 并填入您的配置
+
+# OpenAI API 配置
+api_key: "your-openai-api-key-here"
+base_url: "https://api.openai.com/v1"  # 可选，使用自定义API端点
+
+# 调用频率控制
+calls_per_minute: 50  # 每分钟API调用次数限制
+
+# 生成设置
+generation_settings:
+  batch_size: 10        # 每批次生成数量
+  temperature: 0.7      # LLM生成温度
+  max_retries: 3        # 最大重试次数
+  max_tokens: 200       # 每次调用最大token数
+
+# 数据质量控制
+quality_control:
+  similarity_threshold: 0.8   # 相似度阈值，用于去重
+  min_length_factor: 0.8      # 最小长度因子
+  max_length_factor: 1.2      # 最大长度因子
+
+# 语言设置
+language_settings:
+  default_language: "ja"      # 默认语言
+  fallback_language: "en"     # 后备语言
+
+# 调试选项
+debug:
+  verbose_logging: false      # 是否显示详细日志
+  cache_enabled: true         # 是否启用缓存
+  save_intermediate: false    # 是否保存中间结果

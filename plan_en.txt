@@ -1,0 +1,26 @@
+## Application Scenario
+We have some limited datasets of images like request forms and invoices,
+so we want to create a tool or an Agent that can generate fake text to replace the original text information in images, to create training fake datasets.
+Key point: We already have methods to modify images, this tool is mainly for generating fake text.
+
+## Overall Approach
+We first annotate the images, with annotation content including the top-left and bottom-right coordinate positions of each text, text content, and text type (e.g., company name, address, phone, amount, quantity),
+then input this information to this Agent, which generates fake data based on the text type.
+
+## Agent Input and Output
+- Input
+  - Generation count: generate_num, generate_num=100 means generate 100 items
+  - Example data: JSON format, example: ``` [{"type": "companyName", "text": "三菱ファイナンス株式会社", "bbox": [10, 20, 80, 45]}, {"type": "address", "text": "東京都中央区1−1−３", "bbox": [10, 60, 80, 85]},... ```，
+   Information represents type is companyName, company name is 三菱ファイナンス株式会社, coordinates top-left [10, 20], bottom-right [80, 45]
+- Output
+  - JSON format, example: [{"companyName": "三菱株式会社", "address": "大阪海浜区3−3−４",}, ...]， Generate corresponding quantity based on input generate_num.
+
+## Problems to Solve
+1. Different generation methods for different data types: Based on input type, data generation methods should be different. For example, if it's a company name, we can call LLM to generate fake data; if it's an amount number, we can directly call functions to quickly generate.
+2. Output text length: The generated fake data text, if too long, may exceed the bbox range when pasted back to the original image, covering adjacent data, so it's best to keep the output length close to the original text.
+3. Output information duplication: When LLM generates fake company names or addresses, repeatedly calling LLM API may produce duplicate information.
+4. Output language type: When input is a Chinese company name, sometimes it generates English company names. The input and output language types should remain consistent.
+5. Our available LLM capabilities are limited, so we hope to keep prompt length as short as possible.
+
+## Future improvements, difficult problems that can be ignored for now:
+1. Generated fake data, some numbers like bill line item details should add up to the total, maintaining data integrity. This modification requires improving the annotation tool to record relationships between details and totals, so it cannot be implemented temporarily.

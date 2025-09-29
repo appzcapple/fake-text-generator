@@ -1,0 +1,9 @@
+[
+  {"type": "companyName", "text": "トヨタ自動車株式会社", "bbox": [20, 40, 280, 65]},
+  {"type": "personName", "text": "田中太郎", "bbox": [20, 80, 120, 105]},
+  {"type": "address", "text": "愛知県豊田市トヨタ町1", "bbox": [20, 120, 250, 145]},
+  {"type": "email", "text": "tanaka@example.com", "bbox": [20, 160, 200, 185]},
+  {"type": "amount", "text": "¥2,500,000", "bbox": [300, 160, 400, 185]},
+  {"type": "phone", "text": "0565-12-3456", "bbox": [20, 200, 140, 225]},
+  {"type": "number", "text": "EMP-001", "bbox": [300, 200, 380, 225]}
+]
